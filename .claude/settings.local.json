@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm dlx *)",
+      "Bash(npx shadcn@latest init --template next --yes)",
+      "Bash(docker compose *)"
+    ]
+  }
+}

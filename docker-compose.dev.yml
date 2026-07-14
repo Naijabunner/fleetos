@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fleetos-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fleetos
+      POSTGRES_PASSWORD: fleetos
+      POSTGRES_DB: fleetos_dev
+    ports:
+      - "5434:5432"
+    volumes:
+      - fleetos_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  fleetos_postgres_data:
