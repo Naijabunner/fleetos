@@ -1,11 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import type { User } from '../generated/prisma/client';
+import type { Role, User } from '../generated/prisma/client';
 
 export interface CreateUserInput {
   email: string;
   password: string;
   name?: string;
+  role: Role;
 }
 
 /**

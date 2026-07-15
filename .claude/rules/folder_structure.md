@@ -85,8 +85,13 @@ apps/backend/src/
     ├── <domain>.module.ts
     ├── <domain>.controller.ts
     ├── <domain>.service.ts
-    └── <domain>.repository.ts
+    ├── <domain>.repository.ts
+    └── <domain>.doc.md    # Feature doc — every endpoint/guard/decorator the module adds
 ```
+
+### Module docs (`<domain>.doc.md`)
+
+Every backend domain module carries a `<domain>.doc.md` alongside its module file, documenting the features it owns: endpoints (method, path, guard, what it does), non-obvious mechanics (session handling, state machines, permission checks), and a table of files with their role. Update it in the same change that adds or changes a feature — it should never drift behind the code. See `apps/backend/src/auth/auth.doc.md` for the reference shape.
 
 ### Layering (required)
 

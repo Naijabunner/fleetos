@@ -11,14 +11,19 @@ datasource db {
   provider = "postgresql"
 }
 
-/// Smallest real model — proves the Prisma -> Postgres pipeline end-to-end.
-/// The full users table (roles, permissions, auth fields) lands once
-/// Users/Auth get real business logic.
+enum Role {
+  SUPER_ADMIN
+  FLEET_MANAGER
+  ACCOUNTANT
+  DRIVER
+}
+
 model User {
   id        String   @id @default(cuid())
   email     String   @unique
   password  String
   name      String?
+  role      Role
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
