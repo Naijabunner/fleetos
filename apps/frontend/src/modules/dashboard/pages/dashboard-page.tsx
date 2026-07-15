@@ -1,37 +1,26 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-
-import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { useCurrentUser, useLogout } from "@/modules/auth/hooks";
+import { useCurrentUser } from "@/modules/auth/hooks";
 
 export function DashboardPage() {
-  const router = useRouter();
   const { data: user, isLoading } = useCurrentUser();
-  const logoutMutation = useLogout();
-
-  function handleLogout() {
-    logoutMutation.mutate(undefined, {
-      onSuccess: () => router.push("/login"),
-    });
-  }
 
   if (isLoading) {
     return (
-      <div className="flex min-h-svh items-center justify-center">
+      <div className="flex h-full min-h-[40vh] items-center justify-center">
         <Spinner />
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-4 p-6">
-      <h1 className="text-2xl font-semibold">Welcome, {user?.name ?? user?.email}</h1>
-      <p className="text-muted-foreground">{user?.email}</p>
-      <Button onClick={handleLogout} disabled={logoutMutation.isPending}>
-        Log out
-      </Button>
+    <div className="flex flex-col gap-2">
+      <h2 className="text-2xl font-semibold tracking-tight">Dashboard</h2>
+      <p className="text-muted-foreground">
+        Welcome back{user?.name ? `, ${user.name}` : ""}. Overview of your fleet
+        settlements will show up here.
+      </p>
     </div>
   );
 }
