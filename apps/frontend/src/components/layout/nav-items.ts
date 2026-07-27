@@ -2,7 +2,9 @@ import {
   BarChart3Icon,
   LayoutDashboardIcon,
   ReceiptIcon,
+  TagIcon,
   TruckIcon,
+  UserCogIcon,
   UsersIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -62,6 +64,23 @@ export const navGroups: NavGroup[] = [
         title: "Reports",
         url: "/reports",
         icon: BarChart3Icon,
+      },
+    ],
+  },
+  {
+    category: "SETTINGS",
+    items: [
+      {
+        key: "categories",
+        title: "Categories",
+        url: "/categories",
+        icon: TagIcon,
+      },
+      {
+        key: "users",
+        title: "Users",
+        url: "/users",
+        icon: UserCogIcon,
       },
     ],
   },

@@ -24,7 +24,7 @@ Handles login, session issuance, and access control primitives (JWT validation, 
 
 Role-based access is a static, code-defined map — not a database table — because MVP only has two active roles (see `docs/01-PRD.md` §5.1: Accountant/Driver access is deferred).
 
-- **`permissions.ts`**: the `PERMISSIONS` catalog (permission strings like `users.create`) and `ROLE_PERMISSIONS`, a `Record<Role, Permission[]>`. `SUPER_ADMIN` gets every permission; `FLEET_MANAGER`, `ACCOUNTANT`, `DRIVER` currently get none. New permissions are added here as each domain module ships real business logic — don't pre-declare permissions for features that don't enforce access yet.
+- **`permissions.ts`**: the `PERMISSIONS` catalog (permission strings like `users.create`) and `ROLE_PERMISSIONS`, a `Record<Role, Permission[]>`. `SUPER_ADMIN` gets every permission. `FLEET_MANAGER` gets the master-data permissions (drivers, vehicles, categories) per the PRD's target users — but not `users.*`, since managing accounts/roles is a `SUPER_ADMIN`-only capability. `ACCOUNTANT` and `DRIVER` currently get none. New permissions are added here as each domain module ships real business logic — don't pre-declare permissions for features that don't enforce access yet.
 - **`@RequirePermissions(...permissions)`** (`decorators/permissions.decorator.ts`): attaches required permissions to a route/controller via Nest metadata.
 - **`PermissionsGuard`** (`guards/permissions.guard.ts`): reads that metadata, looks up `request.user.role` in `ROLE_PERMISSIONS`, and throws `403 Forbidden` if any required permission is missing. **Must run after `JwtAuthGuard`** (it needs `request.user` already populated) — apply both together: `@UseGuards(JwtAuthGuard, PermissionsGuard)`.
 

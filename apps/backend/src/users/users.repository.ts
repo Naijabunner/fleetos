@@ -1,12 +1,22 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import type { Role, User } from '../generated/prisma/client';
+import type { Prisma, Role, User } from '../generated/prisma/client';
 
 export interface CreateUserInput {
   email: string;
   password: string;
   name?: string;
   role: Role;
+}
+
+export interface UpdateUserInput {
+  email?: string;
+  name?: string;
+  role?: Role;
+}
+
+export interface FindUsersFilter {
+  search?: string;
 }
 
 /**
@@ -18,6 +28,19 @@ export interface CreateUserInput {
 export class UsersRepository {
   constructor(private readonly prisma: PrismaService) {}
 
+  findMany(filter: FindUsersFilter): Promise<User[]> {
+    const where: Prisma.UserWhereInput = {
+      ...(filter.search && {
+        OR: [
+          { name: { contains: filter.search, mode: 'insensitive' } },
+          { email: { contains: filter.search, mode: 'insensitive' } },
+        ],
+      }),
+    };
+
+    return this.prisma.user.findMany({ where, orderBy: { createdAt: 'desc' } });
+  }
+
   findByEmail(email: string): Promise<User | null> {
     return this.prisma.user.findUnique({ where: { email } });
   }
@@ -28,5 +51,9 @@ export class UsersRepository {
 
   create(data: CreateUserInput): Promise<User> {
     return this.prisma.user.create({ data });
+  }
+
+  update(id: string, data: UpdateUserInput): Promise<User> {
+    return this.prisma.user.update({ where: { id }, data });
   }
 }

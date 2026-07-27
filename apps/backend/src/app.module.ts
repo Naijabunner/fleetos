@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { DriversModule } from './drivers/drivers.module';
 import { VehiclesModule } from './vehicles/vehicles.module';
+import { CategoriesModule } from './categories/categories.module';
 import { SettlementsModule } from './settlements/settlements.module';
 import { EarningsModule } from './earnings/earnings.module';
 import { ExpensesModule } from './expenses/expenses.module';
@@ -23,6 +24,7 @@ import { ReportsModule } from './reports/reports.module';
     UsersModule,
     DriversModule,
     VehiclesModule,
+    CategoriesModule,
     SettlementsModule,
     EarningsModule,
     ExpensesModule,
